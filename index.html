@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bank-Sync · zurück zur App</title>
+<style>
+  body { font:16px/1.5 system-ui,Segoe UI,sans-serif; color:#1a1d24;
+         margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         background:#f4f6fa; }
+  .box { max-width:520px; padding:32px 28px; text-align:center; }
+  h2 { margin:0 0 8px; }
+  .muted { color:#6b7280; }
+  a { color:#2563eb; word-break:break-all; }
+  .spin { width:34px; height:34px; margin:0 auto 16px; border:4px solid #d1d5db;
+          border-top-color:#2563eb; border-radius:50%; animation:s 0.8s linear infinite; }
+  @keyframes s { to { transform:rotate(360deg); } }
+</style>
+</head>
+<body>
+  <div class="box">
+    <div class="spin"></div>
+    <h2>Verbinde zurück mit deiner App…</h2>
+    <p class="muted">Du wirst gleich automatisch zur lokalen Anwendung zurückgeleitet.</p>
+    <p id="fallback" class="muted" style="display:none">
+      Geht es nicht weiter? Hier klicken:<br>
+      <a id="link" href="#"></a>
+    </p>
+  </div>
+<script>
+  // Diese Seite enthält KEINE Geheimnisse. Sie nimmt nur den von der Bank
+  // zurückgegebenen Autorisierungs-?code=… und reicht ihn an die lokale App
+  // (http://localhost) weiter. Browser erlauben https -> http://localhost als
+  // Top-Level-Navigation. Der Code ist ohne den privaten Schlüssel (nur lokal)
+  // wertlos.
+  var PORT = 8000;
+  var target = 'http://localhost:' + PORT + '/' + location.search;
+  var link = document.getElementById('link');
+  link.href = target;
+  link.textContent = target;
+  document.getElementById('fallback').style.display = 'block';
+  setTimeout(function () { location.replace(target); }, 700);
+</script>
+</body>
+</html>
